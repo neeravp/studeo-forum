@@ -1,0 +1,62 @@
+{
+    "name": "studeo/forum",
+    "description": "Discussion channels, threads, root questions, answers, flat comments, best answer resolution, reactions, and moderation package for Laravel.",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.4",
+        "illuminate/console": "^13.0",
+        "illuminate/database": "^13.0",
+        "illuminate/events": "^13.0",
+        "illuminate/http": "^13.0",
+        "illuminate/routing": "^13.0",
+        "illuminate/support": "^13.0",
+        "illuminate/validation": "^13.0",
+        "league/commonmark": "^2.8",
+        "studeo/images": "^0.1",
+        "studeo/seo": "^0.1"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^11.0",
+        "pestphp/pest": "^5.2",
+        "pestphp/pest-plugin-laravel": "^5.0",
+        "laravel/pint": "^1.27",
+        "studeo/check": "^0.1.0",
+        "larastan/larastan": "^3.13"
+    },
+    "autoload": {
+        "psr-4": {
+            "Studeo\\Forum\\": "",
+            "Studeo\\Forum\\Database\\Factories\\": "database/factories/",
+            "Studeo\\Forum\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Studeo\\Forum\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Studeo\\Forum\\ForumServiceProvider"
+            ]
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "scripts": {
+        "test": [
+            "pest",
+            "@test:mysql"
+        ],
+        "test:mysql": "pest -c phpunit.mysql.xml.dist",
+        "pint": "pint --dirty --format agent",
+        "lint": "pint --test",
+        "analyse": "phpstan analyse -c phpstan.neon.dist --memory-limit=1G",
+        "check": "vendor/bin/check"
+    }
+}
